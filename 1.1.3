@@ -1,0 +1,59 @@
+#include <stdio.h>
+
+#define MAX 100
+#define STR_MAX 100
+
+int main(void)
+{
+    FILE *fp1 = NULL, *fp2 = NULL;
+    int dt[MAX];
+    int num;
+    char fname[STR_MAX];
+    char fname1[STR_MAX], fname2[STR_MAX];
+
+    printf("Number of data: ");
+    scanf("%d", &num);
+
+    if (num < 1 || num > MAX) {
+        printf("Invalid number.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < num; i++) {
+        printf("dt[%d]: ", i);
+        scanf("%d", &dt[i]);
+    }
+
+    printf("File name: ");
+    scanf("%99s", fname);
+
+    sprintf(fname1, "%s1.txt", fname);
+    sprintf(fname2, "%s2.txt", fname);
+
+    fp1 = fopen(fname1, "w");
+    fp2 = fopen(fname2, "w");
+
+    if (fp1 == NULL || fp2 == NULL) {
+        printf("Cannot open file.\n");
+
+        if (fp1 != NULL) fclose(fp1);
+        if (fp2 != NULL) fclose(fp2);
+
+        return 1;
+    }
+
+    fprintf(fp1, "%d\n", num);
+
+    for (int i = 0; i < num; i++) {
+        fprintf(fp1, "%d\n", dt[i]);
+        fprintf(fp2, "%d\n", dt[i]);
+    }
+
+    fclose(fp1);
+    fclose(fp2);
+
+    printf("Writing completed.\n");
+    printf("%s and %s were created.\n", fname1, fname2);
+
+    return 0;
+}
