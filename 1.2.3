@@ -1,0 +1,73 @@
+#include <stdio.h>
+
+#define MAX 100
+#define STR_MAX 100
+
+int main(void)
+{
+    FILE *fp = NULL;
+    int dt[MAX];
+    int num, size = 0;
+    int flag;
+    char fname[STR_MAX];
+
+    printf("File name: ");
+    scanf("%99s", fname);
+
+    printf("Does the file contain the number of data? (1: Yes, 0: No): ");
+    scanf("%d", &flag);
+
+    fp = fopen(fname, "r");
+
+    if (fp == NULL) {
+        printf("Cannot open file.\n");
+        return 1;
+    }
+
+    if (flag == 1) {
+        if (fscanf(fp, "%d", &num) != 1) {
+            printf("Cannot read data.\n");
+            fclose(fp);
+            return 1;
+        }
+
+        if (num < 0 || num > MAX) {
+            printf("Invalid number of data.\n");
+            fclose(fp);
+            return 1;
+        }
+
+        for (int i = 0; i < num; i++) {
+            if (fscanf(fp, "%d", &dt[i]) != 1) {
+                printf("Cannot read data.\n");
+                fclose(fp);
+                return 1;
+            }
+            size++;
+        }
+    }
+    else if (flag == 0) {
+        while (size < MAX && fscanf(fp, "%d", &dt[size]) == 1) {
+            size++;
+        }
+    }
+    else {
+        printf("Invalid choice.\n");
+        fclose(fp);
+        return 1;
+    }
+
+    printf("Number of data: %d\n", size);
+
+    printf("dt[] = ");
+
+    for (int i = 0; i < size; i++) {
+        printf("%d ", dt[i]);
+    }
+
+    printf("\n");
+
+    fclose(fp);
+
+    return 0;
+}
