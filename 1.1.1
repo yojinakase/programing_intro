@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+#define MAX 100
+
+int main(void)
+{
+    FILE *fp1 = NULL, *fp2 = NULL;
+    int dt[MAX];
+    int num;
+
+    printf("Number of data: ");
+    scanf("%d", &num);
+
+    if (num < 1 || num > MAX) {
+        printf("Invalid number.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < num; i++) {
+        printf("dt[%d]: ", i);
+        scanf("%d", &dt[i]);
+    }
+
+    fp1 = fopen("data1.txt", "w");
+    fp2 = fopen("data2.txt", "w");
+
+    if (fp1 == NULL || fp2 == NULL) {
+        printf("Cannot open file.\n");
+
+        if (fp1 != NULL) fclose(fp1);
+        if (fp2 != NULL) fclose(fp2);
+
+        return 1;
+    }
+
+    fprintf(fp1, "%d\n", num);
+
+    for (int i = 0; i < num; i++) {
+        fprintf(fp1, "%d\n", dt[i]);
+        fprintf(fp2, "%d\n", dt[i]);
+    }
+
+    fclose(fp1);
+    fclose(fp2);
+
+    printf("Writing completed.\n");
+
+    return 0;
+}
